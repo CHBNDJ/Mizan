@@ -142,13 +142,18 @@
     }
   },
   "home": {
+    "press": {
+      "label": "تحدّثوا عنّا",
+      "title": "محامٍ، موثّق، مترجم… هذه المنصة تريد تبسيط إجراءات الجالية في الجزائر",
+      "cta": "اقرأ المقال على TSA"
+    },
     "hero": {
       "specialitesCount": "{n} تخصص محدد",
       "specialitePlaceholder": "كل التخصصات",
       "allSpecialites": "كل التخصصات",
       "searchWilayaPlaceholder": "الولاية",
       "searchButton": "بحث",
-      "title1": "اعثر على خبيرك",
+      "title1": "اعثر على محترفك",
       "title2": "القانوني في الجزائر",
       "title2France": "القانوني الجزائري في فرنسا",
       "sub1": "الدليل الذي يتحقق من أجلك.",

@@ -22,6 +22,7 @@ import { AlgeriaMap } from "@/components/AlgeriaMap";
 import { FranceMap } from "@/components/FranceMap";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import PressSection from "@/components/PressSection";
 import {
   getTopRatedAvocats,
   getWilayas,
@@ -710,6 +711,8 @@ export default function HomePage() {
       <div className="testimonials-section">
         <TestimonialsSection />
       </div>
+
+      <PressSection />
 
       {topAvocats.length > 0 && (
         <section className="avocats-section pb-16 sm:pb-20 px-4">

@@ -142,15 +142,20 @@
     }
   },
   "home": {
+    "press": {
+      "label": "Ils parlent de nous",
+      "title": "Avocat, notaire, traducteur… cette plateforme veut simplifier les démarches de la diaspora en Algérie",
+      "cta": "Lire l'article sur TSA"
+    },
     "hero": {
       "specialitesCount": "{n} spécialité(s) sélectionnée(s)",
       "specialitePlaceholder": "Toutes spécialités",
       "allSpecialites": "Toutes les spécialités",
       "searchWilayaPlaceholder": "Wilaya",
       "searchButton": "Rechercher",
-      "title1": "Trouvez votre expert",
-      "title2": "juridique en Algérie",
-      "title2France": "juridique algérien en France",
+      "title1": "Trouvez votre professionnel",
+      "title2": "du droit en Algérie",
+      "title2France": "du droit algérien en France",
       "sub1": "L'annuaire qui vérifie pour vous.",
       "sub2": "Comparez. Choisissez. Contactez."
     },
