@@ -1,6 +1,7 @@
 import { Merriweather } from "next/font/google";
 import "../globals.css";
 import { Navigation } from "@/components/Navigation";
+import PressBanner from "@/components/PressBanner";
 import ScrollManager from "@/components/ScrollManager";
 import { AuthProvider } from "@/hooks/useAuth";
 import Footer from "@/components/layout/Footer";
@@ -126,7 +127,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${merriweather.className} antialiased overflow-x-hidden`}
+        className={`${merriweather.className} antialiased overflow-x-hidden pt-10`}
       >
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics ga_id={process.env.NEXT_PUBLIC_GA_ID} />
@@ -134,6 +135,7 @@ export default async function RootLayout({
         <NextIntlClientProvider messages={messages}>
           <AuthProvider>
             <PushNotificationInit />
+            <PressBanner />
             <Navigation />
             <ReviewPopup />
             <FeedbackTrigger />

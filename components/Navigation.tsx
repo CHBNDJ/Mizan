@@ -234,7 +234,7 @@ export function Navigation() {
 
     return (
       <>
-        <aside className="hidden lg:flex fixed top-0 start-0 h-screen w-20 flex-col items-center py-6 z-[999] border-e border-slate-200 dark:border-[#1c2220] bg-white/80 dark:bg-[#1c1c1e]/95 backdrop-blur-xl">
+        <aside className="hidden lg:flex fixed top-10 start-0 h-[calc(100vh-2.5rem)] w-20 flex-col items-center py-6 z-[999] border-e border-slate-200 dark:border-[#1c2220] bg-white/80 dark:bg-[#1c1c1e]/95 backdrop-blur-xl">
           <Link
             href="/"
             className="mb-8 flex-shrink-0 hover:rotate-6 transition-transform flex items-center justify-center"
@@ -281,11 +281,11 @@ export function Navigation() {
           </div>
         </aside>
 
-        <div className="hidden lg:block fixed top-4 end-4 z-[999]">
+        <div className="hidden lg:block fixed top-14 end-4 z-[999]">
           <LanguageSwitcher />
         </div>
 
-        <div className="lg:hidden fixed top-0 left-0 right-0 h-20 z-[999] flex items-center justify-between px-5 backdrop-blur-md">
+        <div className="lg:hidden fixed top-10 left-0 right-0 h-20 z-[999] flex items-center justify-between px-5 backdrop-blur-md">
           <Link href="/" className="flex items-center justify-center">
             <MizanLogo />
           </Link>
@@ -351,7 +351,7 @@ export function Navigation() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-[999] h-20 flex items-center backdrop-blur-md">
+      <nav className="fixed top-10 left-0 right-0 z-[999] h-20 flex items-center backdrop-blur-md">
         <div className="w-full max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-6">
             <Link

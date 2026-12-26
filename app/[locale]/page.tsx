@@ -22,7 +22,6 @@ import { AlgeriaMap } from "@/components/AlgeriaMap";
 import { FranceMap } from "@/components/FranceMap";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import PressSection from "@/components/PressSection";
 import {
   getTopRatedAvocats,
   getWilayas,
@@ -364,8 +363,6 @@ export default function HomePage() {
             <br />
             {t("home.hero.sub2")}
           </p>
-
-          <PressSection />
 
           <div className="grid grid-cols-2 gap-3 max-w-sm mx-auto sm:hidden mb-6">
             {PROFESSIONS.map((p) => (
