@@ -365,6 +365,8 @@ export default function HomePage() {
             {t("home.hero.sub2")}
           </p>
 
+          <PressSection />
+
           <div className="grid grid-cols-2 gap-3 max-w-sm mx-auto sm:hidden mb-6">
             {PROFESSIONS.map((p) => (
               <ProfCard
@@ -711,8 +713,6 @@ export default function HomePage() {
       <div className="testimonials-section">
         <TestimonialsSection />
       </div>
-
-      <PressSection />
 
       {topAvocats.length > 0 && (
         <section className="avocats-section pb-16 sm:pb-20 px-4">
