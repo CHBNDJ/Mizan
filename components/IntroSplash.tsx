@@ -1,12 +1,16 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
+const SUB = "Le premier annuaire juridique d'Algérie";
+
 export default function IntroSplash() {
   const [show, setShow] = useState(true);
   const [leaving, setLeaving] = useState(false);
   const [typed, setTyped] = useState(false);
-  const measureRef = useRef<HTMLSpanElement>(null);
-  const [w, setW] = useState(0);
+  const mRef = useRef<HTMLSpanElement>(null);
+  const sRef = useRef<HTMLSpanElement>(null);
+  const [wm, setWm] = useState(0);
+  const [ws, setWs] = useState(0);
 
   useEffect(() => {
     let seen = false;
@@ -22,12 +26,13 @@ export default function IntroSplash() {
     } catch {}
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (measureRef.current) setW(measureRef.current.scrollWidth);
+    if (mRef.current) setWm(mRef.current.scrollWidth);
+    if (sRef.current) setWs(sRef.current.scrollWidth);
     const r = requestAnimationFrame(() => setTyped(true));
 
-    const hold = reduce ? 1000 : 3000;
+    const hold = reduce ? 1000 : 3200;
     const t1 = setTimeout(() => setLeaving(true), hold);
-    const t2 = setTimeout(() => setShow(false), hold + 750);
+    const t2 = setTimeout(() => setShow(false), hold + 650);
     return () => {
       cancelAnimationFrame(r);
       clearTimeout(t1);
@@ -39,7 +44,7 @@ export default function IntroSplash() {
 
   const dismiss = () => {
     setLeaving(true);
-    setTimeout(() => setShow(false), 750);
+    setTimeout(() => setShow(false), 650);
   };
 
   return (
@@ -49,7 +54,7 @@ export default function IntroSplash() {
       role="presentation"
     >
       <style>{`
-        .mizan-intro{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:linear-gradient(135deg,#ccfbf1 0%,#ffffff 50%,#ccfbf1 100%);opacity:1;transition:opacity .6s ease;cursor:pointer}
+        .mizan-intro{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;background:linear-gradient(135deg,#ccfbf1 0%,#ffffff 50%,#ccfbf1 100%);opacity:1;transition:opacity .6s ease;cursor:pointer}
         .dark .mizan-intro{background:#1c1c1e}
         .mizan-intro.leaving{opacity:0}
         .mi-row{display:inline-flex;align-items:center;position:relative}
@@ -59,35 +64,25 @@ export default function IntroSplash() {
         .mi-type{display:inline-block;white-space:nowrap;overflow:hidden;width:0;transition:width 1.1s steps(5,end)}
         .mi-caret{width:5px;height:clamp(56px,15vw,118px);background:#0F6E56;margin-left:8px;animation:miBlink .7s step-end infinite;border-radius:2px}
         .dark .mi-caret{background:#6fcf9f}
-        .mi-tag{opacity:0;transform:translateY(18px);filter:blur(4px);font-size:clamp(16px,4.5vw,24px);color:#0F6E56;font-weight:700;animation:miTag .7s cubic-bezier(.22,.9,.3,1) 1.6s forwards}
+        .mi-tag-measure{position:absolute;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap}
+        .mi-tag-measure,.mi-tag{font-size:clamp(14px,4vw,24px);font-weight:700;color:#0F6E56;letter-spacing:.01em}
         .dark .mi-tag{color:#6fcf9f}
-        .mi-tag strong{font-weight:700}
+        .mi-tag{display:inline-block;white-space:nowrap;overflow:hidden;width:0;transition:width 1.9s steps(38,end)}
         .mizan-intro.leaving .mi-caret{animation:none;opacity:0}
         @keyframes miBlink{50%{opacity:0}}
-        @keyframes miTag{to{opacity:1;transform:translateY(0);filter:blur(0)}}
         @media (prefers-reduced-motion: reduce){
-          .mi-type{transition:none}
+          .mi-type,.mi-tag{transition:none}
           .mi-caret{animation:none}
-          .mi-tag{animation:none;opacity:1;transform:none;filter:none}
-          .mizan-intro{transition:opacity .5s ease}
-          .mizan-intro.leaving{transform:none;opacity:0}
         }
       `}</style>
       <div className="mi-row">
-        <span ref={measureRef} className="mi-measure" aria-hidden="true">
-          MIZAN
-        </span>
-        <span
-          className="mi-type"
-          style={{ width: typed ? w : 0 }}
-          aria-label="MIZAN"
-        >
-          MIZAN
-        </span>
+        <span ref={mRef} className="mi-measure" aria-hidden="true">MIZAN</span>
+        <span className="mi-type" style={{ width: typed ? wm : 0 }} aria-label="MIZAN">MIZAN</span>
         <span className="mi-caret" aria-hidden="true" />
       </div>
-      <div className="mi-tag">
-        Le premier annuaire juridique d&apos;Algérie
+      <div style={{ position: "relative", display: "inline-flex" }}>
+        <span ref={sRef} className="mi-tag-measure" aria-hidden="true">{SUB}</span>
+        <span className="mi-tag" style={{ width: typed ? ws : 0 }}>{SUB}</span>
       </div>
     </div>
   );
