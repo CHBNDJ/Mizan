@@ -25,7 +25,7 @@ export default function IntroSplash() {
     if (measureRef.current) setW(measureRef.current.scrollWidth);
     const r = requestAnimationFrame(() => setTyped(true));
 
-    const hold = reduce ? 900 : 2700;
+    const hold = reduce ? 1000 : 3000;
     const t1 = setTimeout(() => setLeaving(true), hold);
     const t2 = setTimeout(() => setShow(false), hold + 600);
     return () => {
@@ -49,14 +49,20 @@ export default function IntroSplash() {
       role="presentation"
     >
       <style>{`
-        .mizan-intro{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 44%,#ffffff 0%,#EAF7F1 60%,#D3EFE4 100%);transition:opacity .6s ease;cursor:pointer}
+        .mizan-intro{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:linear-gradient(135deg,#ccfbf1 0%,#ffffff 50%,#ccfbf1 100%);transition:opacity .6s ease;cursor:pointer}
+        .dark .mizan-intro{background:#1c1c1e}
         .mizan-intro.leaving{opacity:0}
         .mi-row{display:inline-flex;align-items:center;position:relative}
         .mi-measure{position:absolute;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap}
-        .mi-measure,.mi-type{font-family:Georgia,'Times New Roman',serif;font-size:clamp(40px,11vw,60px);font-weight:700;letter-spacing:.14em;color:#0F6E56}
+        .mi-measure,.mi-type{font-size:clamp(60px,17vw,128px);font-weight:700;letter-spacing:.06em;line-height:1;color:#0F6E56}
+        .dark .mi-type{color:#6fcf9f}
         .mi-type{display:inline-block;white-space:nowrap;overflow:hidden;width:0;transition:width 1.1s steps(5,end)}
-        .mi-caret{width:4px;height:clamp(40px,11vw,60px);background:#0F6E56;margin-left:6px;animation:miBlink .7s step-end infinite;border-radius:1px}
-        .mi-tag{opacity:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#1D9E75;animation:miTag .5s ease 1.4s forwards}
+        .mi-caret{width:5px;height:clamp(56px,15vw,118px);background:#0F6E56;margin-left:8px;animation:miBlink .7s step-end infinite;border-radius:2px}
+        .dark .mi-caret{background:#6fcf9f}
+        .mi-tag{opacity:0;font-size:clamp(16px,4.5vw,24px);color:#334155;animation:miTag .6s ease 1.5s forwards}
+        .dark .mi-tag{color:#A8A8A6}
+        .mi-tag strong{color:#0F6E56;font-weight:700}
+        .dark .mi-tag strong{color:#6fcf9f}
         @keyframes miBlink{50%{opacity:0}}
         @keyframes miTag{to{opacity:1}}
         @media (prefers-reduced-motion: reduce){
@@ -78,7 +84,9 @@ export default function IntroSplash() {
         </span>
         <span className="mi-caret" aria-hidden="true" />
       </div>
-      <div className="mi-tag">L&apos;annuaire juridique d&apos;Algérie</div>
+      <div className="mi-tag">
+        Le <strong>premier annuaire juridique algérien</strong>
+      </div>
     </div>
   );
 }
