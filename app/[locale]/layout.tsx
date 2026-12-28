@@ -2,6 +2,7 @@ import { Merriweather } from "next/font/google";
 import "../globals.css";
 import { Navigation } from "@/components/Navigation";
 import PressBanner from "@/components/PressBanner";
+import IntroSplash from "@/components/IntroSplash";
 import ScrollManager from "@/components/ScrollManager";
 import { AuthProvider } from "@/hooks/useAuth";
 import Footer from "@/components/layout/Footer";
@@ -134,6 +135,7 @@ export default async function RootLayout({
         )}
         <NextIntlClientProvider messages={messages}>
           <AuthProvider>
+            <IntroSplash />
             <PushNotificationInit />
             <PressBanner />
             <Navigation />
