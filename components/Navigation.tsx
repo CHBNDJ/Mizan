@@ -342,17 +342,17 @@ export function Navigation() {
                     </DropdownMenuItem>
                   );
                 })}
+                <DropdownMenuItem
+                  onClick={handleSignOut}
+                  className="w-full hover:bg-red-100 dark:hover:bg-[#3D1F1F] text-red-600 dark:text-[#E08585] cursor-pointer"
+                >
+                  <LogOut className="w-4 h-4 me-2" />
+                  {t("nav.logout")}
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <LanguageSwitcher />
             <ThemeToggle />
-            <button
-              onClick={handleSignOut}
-              title={t("nav.logout")}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-red-50 hover:text-red-600 transition-all cursor-pointer"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
           </div>
         </div>
 
