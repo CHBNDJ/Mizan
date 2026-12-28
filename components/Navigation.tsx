@@ -12,6 +12,8 @@ import {
   CreditCard,
   MessageCircle,
   Briefcase,
+  HelpCircle,
+  BookOpen,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
@@ -231,6 +233,10 @@ export function Navigation() {
       { href: "/profile", label: t("nav.myProfile"), icon: User },
       { href: "/settings", label: t("nav.settings"), icon: Settings },
     ];
+    const publicItems = [
+      { href: "/howitworks", label: t("nav.howItWorks"), icon: HelpCircle },
+      { href: "/blog", label: t("nav.blog"), icon: BookOpen },
+    ];
 
     return (
       <>
@@ -268,6 +274,25 @@ export function Navigation() {
                 </Link>
               );
             })}
+            {publicItems.map((item) => {
+              const Icon = item.icon;
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  title={item.label}
+                  className={cn(
+                    "relative w-12 h-12 rounded-xl flex items-center justify-center transition-all",
+                    active
+                      ? "bg-teal-600 dark:bg-[#0F6E56] text-white shadow-sm"
+                      : "text-slate-500 dark:text-[#A8A8A6] hover:bg-teal-50 dark:hover:bg-[#6fcf9f]/15 hover:text-teal-700 dark:hover:text-[#6fcf9f]"
+                  )}
+                >
+                  <Icon className="w-5 h-5" />
+                </Link>
+              );
+            })}
           </nav>
           <div className="flex flex-col items-center gap-2 flex-shrink-0">
             <ThemeToggle />
@@ -290,6 +315,35 @@ export function Navigation() {
             <MizanLogo />
           </Link>
           <div className="flex items-center gap-2">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  aria-label="Menu"
+                  className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 dark:text-[#E8E8E6] hover:bg-teal-50 dark:hover:bg-[#6fcf9f]/15 transition-all cursor-pointer"
+                >
+                  <Menu className="w-5 h-5" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                className="w-52 bg-white dark:bg-[#1c1c1e] dark:border-[#1c2220]"
+              >
+                {publicItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <DropdownMenuItem key={item.href} asChild>
+                      <Link
+                        href={item.href}
+                        className="w-full hover:bg-teal-50 dark:hover:bg-[#6fcf9f]/15 dark:text-[#E8E8E6]"
+                      >
+                        <Icon className="w-4 h-4 me-2" />
+                        {item.label}
+                      </Link>
+                    </DropdownMenuItem>
+                  );
+                })}
+              </DropdownMenuContent>
+            </DropdownMenu>
             <LanguageSwitcher />
             <ThemeToggle />
             <button
