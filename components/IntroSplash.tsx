@@ -59,7 +59,7 @@ export default function IntroSplash() {
         .mi-type{display:inline-block;white-space:nowrap;overflow:hidden;width:0;transition:width 1.1s steps(5,end)}
         .mi-caret{width:5px;height:clamp(56px,15vw,118px);background:#0F6E56;margin-left:8px;animation:miBlink .7s step-end infinite;border-radius:2px}
         .dark .mi-caret{background:#6fcf9f}
-        .mi-tag{opacity:0;transform:translateY(18px);filter:blur(4px);font-size:clamp(16px,4.5vw,24px);color:#0F6E56;animation:miTag .7s cubic-bezier(.22,.9,.3,1) 1.6s forwards}
+        .mi-tag{opacity:0;transform:translateY(18px);filter:blur(4px);font-size:clamp(16px,4.5vw,24px);color:#0F6E56;font-weight:700;animation:miTag .7s cubic-bezier(.22,.9,.3,1) 1.6s forwards}
         .dark .mi-tag{color:#6fcf9f}
         .mi-tag strong{font-weight:700}
         .mizan-intro.leaving .mi-caret{animation:none;opacity:0}
@@ -87,7 +87,7 @@ export default function IntroSplash() {
         <span className="mi-caret" aria-hidden="true" />
       </div>
       <div className="mi-tag">
-        Le <strong>premier annuaire juridique d&apos;Algérie</strong>
+        Le premier annuaire juridique d&apos;Algérie
       </div>
     </div>
   );
