@@ -30,7 +30,7 @@ export default function IntroSplash() {
     if (sRef.current) setWs(sRef.current.scrollWidth);
     const r = requestAnimationFrame(() => setTyped(true));
 
-    const hold = reduce ? 1000 : 3200;
+    const hold = reduce ? 1200 : 4200;
     const t1 = setTimeout(() => setLeaving(true), hold);
     const t2 = setTimeout(() => setShow(false), hold + 650);
     return () => {
@@ -57,22 +57,23 @@ export default function IntroSplash() {
         .mizan-intro{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;background:linear-gradient(135deg,#ccfbf1 0%,#ffffff 50%,#ccfbf1 100%);opacity:1;transition:opacity .6s ease;cursor:pointer}
         .dark .mizan-intro{background:#1c1c1e}
         .mizan-intro.leaving{opacity:0}
-        .mi-row{display:inline-flex;align-items:center;position:relative}
-        .mi-measure{position:absolute;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap}
+        .mi-row,.mi-tagrow{display:inline-flex;align-items:center;position:relative}
+        .mi-measure,.mi-tag-measure{position:absolute;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap}
         .mi-measure,.mi-type{font-size:clamp(60px,17vw,128px);font-weight:700;letter-spacing:.06em;line-height:1;color:#0F6E56}
         .dark .mi-type{color:#6fcf9f}
-        .mi-type{display:inline-block;white-space:nowrap;overflow:hidden;width:0;transition:width 1.1s steps(5,end)}
+        .mi-type{display:inline-block;white-space:nowrap;overflow:hidden;width:0;transition:width 1.7s steps(5,end)}
         .mi-caret{width:5px;height:clamp(56px,15vw,118px);background:#0F6E56;margin-left:8px;animation:miBlink .7s step-end infinite;border-radius:2px}
         .dark .mi-caret{background:#6fcf9f}
-        .mi-tag-measure{position:absolute;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap}
         .mi-tag-measure,.mi-tag{font-size:clamp(14px,4vw,24px);font-weight:700;color:#0F6E56;letter-spacing:.01em}
         .dark .mi-tag{color:#6fcf9f}
-        .mi-tag{display:inline-block;white-space:nowrap;overflow:hidden;width:0;transition:width 1.9s steps(38,end)}
-        .mizan-intro.leaving .mi-caret{animation:none;opacity:0}
+        .mi-tag{display:inline-block;white-space:nowrap;overflow:hidden;width:0;transition:width 3.1s steps(38,end)}
+        .mi-tag-caret{width:3px;height:clamp(16px,4.2vw,26px);background:#0F6E56;margin-left:5px;animation:miBlink .7s step-end infinite;border-radius:1px}
+        .dark .mi-tag-caret{background:#6fcf9f}
+        .mizan-intro.leaving .mi-caret,.mizan-intro.leaving .mi-tag-caret{animation:none;opacity:0}
         @keyframes miBlink{50%{opacity:0}}
         @media (prefers-reduced-motion: reduce){
           .mi-type,.mi-tag{transition:none}
-          .mi-caret{animation:none}
+          .mi-caret,.mi-tag-caret{animation:none}
         }
       `}</style>
       <div className="mi-row">
@@ -80,9 +81,10 @@ export default function IntroSplash() {
         <span className="mi-type" style={{ width: typed ? wm : 0 }} aria-label="MIZAN">MIZAN</span>
         <span className="mi-caret" aria-hidden="true" />
       </div>
-      <div style={{ position: "relative", display: "inline-flex" }}>
+      <div className="mi-tagrow">
         <span ref={sRef} className="mi-tag-measure" aria-hidden="true">{SUB}</span>
         <span className="mi-tag" style={{ width: typed ? ws : 0 }}>{SUB}</span>
+        <span className="mi-tag-caret" aria-hidden="true" />
       </div>
     </div>
   );
