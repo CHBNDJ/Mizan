@@ -123,7 +123,7 @@ export default async function RootLayout({
         <OrganizationJsonLd />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("mizan-theme");if(t==="dark")document.documentElement.classList.add("dark")}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem("mizan-theme");if(t==="dark")document.documentElement.classList.add("dark")}catch(e){}try{window.__mizanIntro=sessionStorage.getItem("mizan-intro")!=="1"}catch(e){window.__mizanIntro=false}})();`,
           }}
         />
       </head>

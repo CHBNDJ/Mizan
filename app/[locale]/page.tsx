@@ -253,7 +253,9 @@ export default function HomePage() {
     const cardDur = isMobile ? 0.4 : 0.5;
     const trigStart = isMobile ? "top 98%" : "top 78%";
 
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    const w = window as any;
+    const waitIntro = w.__mizanIntro === true && w.__mizanIntroDone !== true;
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" }, paused: waitIntro });
     tl.fromTo(
       ".hero-title",
       { opacity: 0, y: -30 },
@@ -290,6 +292,12 @@ export default function HomePage() {
         "-=0.2"
       );
 
+    let onIntroDone: (() => void) | null = null;
+    if (waitIntro) {
+      onIntroDone = () => tl.play();
+      window.addEventListener("mizan:introDone", onIntroDone, { once: true });
+    }
+
     const sections = [
       "map-section",
       "steps-section",
@@ -318,7 +326,10 @@ export default function HomePage() {
       });
       ScrollTrigger.refresh();
     }
-    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+    return () => {
+      if (onIntroDone) window.removeEventListener("mizan:introDone", onIntroDone);
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
   }, [country]);
   useLayoutEffect(() => {
     if (!topAvocats.length) return;

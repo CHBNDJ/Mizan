@@ -5,6 +5,13 @@ const SUB = "Le premier annuaire juridique d'Algérie";
 const M_MS = 1700;
 const S_MS = 3100;
 
+function fireIntroDone() {
+  const w = window as any;
+  if (w.__mizanIntroDone) return;
+  w.__mizanIntroDone = true;
+  window.dispatchEvent(new Event("mizan:introDone"));
+}
+
 export default function IntroSplash() {
   const [show, setShow] = useState(true);
   const [leaving, setLeaving] = useState(false);
@@ -22,6 +29,7 @@ export default function IntroSplash() {
       seen = sessionStorage.getItem("mizan-intro") === "1";
     } catch {}
     if (seen) {
+      fireIntroDone();
       setShow(false);
       return;
     }
@@ -34,12 +42,13 @@ export default function IntroSplash() {
     if (sRef.current) setWs(sRef.current.scrollWidth);
     const r = requestAnimationFrame(() => setTyped(true));
 
-    const mDelay = reduce ? 60 : M_MS;
-    const sDelay = reduce ? 90 : S_MS;
-    const tm = setTimeout(() => setMDone(true), mDelay);
-    const ts = setTimeout(() => setSDone(true), sDelay);
+    const tm = setTimeout(() => setMDone(true), reduce ? 60 : M_MS);
+    const ts = setTimeout(() => setSDone(true), reduce ? 90 : S_MS);
     const hold = reduce ? 1200 : 4200;
-    const t1 = setTimeout(() => setLeaving(true), hold);
+    const t1 = setTimeout(() => {
+      setLeaving(true);
+      fireIntroDone();
+    }, hold);
     const t2 = setTimeout(() => setShow(false), hold + 650);
     return () => {
       cancelAnimationFrame(r);
@@ -54,6 +63,7 @@ export default function IntroSplash() {
 
   const dismiss = () => {
     setLeaving(true);
+    fireIntroDone();
     setTimeout(() => setShow(false), 650);
   };
 
