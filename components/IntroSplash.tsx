@@ -49,9 +49,9 @@ export default function IntroSplash() {
       role="presentation"
     >
       <style>{`
-        .mizan-intro{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:linear-gradient(135deg,#ccfbf1 0%,#ffffff 50%,#ccfbf1 100%);transform:scale(1);opacity:1;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .65s ease;cursor:pointer}
+        .mizan-intro{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:linear-gradient(135deg,#ccfbf1 0%,#ffffff 50%,#ccfbf1 100%);opacity:1;transition:opacity .6s ease;cursor:pointer}
         .dark .mizan-intro{background:#1c1c1e}
-        .mizan-intro.leaving{opacity:0;transform:scale(1.12)}
+        .mizan-intro.leaving{opacity:0}
         .mi-row{display:inline-flex;align-items:center;position:relative}
         .mi-measure{position:absolute;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap}
         .mi-measure,.mi-type{font-size:clamp(60px,17vw,128px);font-weight:700;letter-spacing:.06em;line-height:1;color:#0F6E56}
