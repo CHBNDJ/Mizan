@@ -27,7 +27,7 @@ export default function IntroSplash() {
 
     const hold = reduce ? 1000 : 3000;
     const t1 = setTimeout(() => setLeaving(true), hold);
-    const t2 = setTimeout(() => setShow(false), hold + 600);
+    const t2 = setTimeout(() => setShow(false), hold + 800);
     return () => {
       cancelAnimationFrame(r);
       clearTimeout(t1);
@@ -39,7 +39,7 @@ export default function IntroSplash() {
 
   const dismiss = () => {
     setLeaving(true);
-    setTimeout(() => setShow(false), 600);
+    setTimeout(() => setShow(false), 800);
   };
 
   return (
@@ -49,9 +49,9 @@ export default function IntroSplash() {
       role="presentation"
     >
       <style>{`
-        .mizan-intro{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:linear-gradient(135deg,#ccfbf1 0%,#ffffff 50%,#ccfbf1 100%);transition:opacity .6s ease;cursor:pointer}
+        .mizan-intro{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:linear-gradient(135deg,#ccfbf1 0%,#ffffff 50%,#ccfbf1 100%);transition:transform .8s cubic-bezier(.76,0,.24,1),opacity .6s ease .15s;cursor:pointer}
         .dark .mizan-intro{background:#1c1c1e}
-        .mizan-intro.leaving{opacity:0}
+        .mizan-intro.leaving{transform:translateY(-100%);opacity:0}
         .mi-row{display:inline-flex;align-items:center;position:relative}
         .mi-measure{position:absolute;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap}
         .mi-measure,.mi-type{font-size:clamp(60px,17vw,128px);font-weight:700;letter-spacing:.06em;line-height:1;color:#0F6E56}
@@ -63,12 +63,15 @@ export default function IntroSplash() {
         .dark .mi-tag{color:#A8A8A6}
         .mi-tag strong{color:#0F6E56;font-weight:700}
         .dark .mi-tag strong{color:#6fcf9f}
+        .mizan-intro.leaving .mi-caret{animation:none;opacity:0}
         @keyframes miBlink{50%{opacity:0}}
         @keyframes miTag{to{opacity:1}}
         @media (prefers-reduced-motion: reduce){
           .mi-type{transition:none}
           .mi-caret{animation:none}
           .mi-tag{animation:none;opacity:1}
+          .mizan-intro{transition:opacity .5s ease}
+          .mizan-intro.leaving{transform:none;opacity:0}
         }
       `}</style>
       <div className="mi-row">
@@ -85,7 +88,7 @@ export default function IntroSplash() {
         <span className="mi-caret" aria-hidden="true" />
       </div>
       <div className="mi-tag">
-        Le <strong>premier annuaire juridique algérien</strong>
+        Le <strong>premier annuaire juridique d&apos;Algérie</strong>
       </div>
     </div>
   );
