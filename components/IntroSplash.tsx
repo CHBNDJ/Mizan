@@ -2,11 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 
 const SUB = "Le premier annuaire juridique d'Algérie";
+const M_MS = 1700;
+const S_MS = 3100;
 
 export default function IntroSplash() {
   const [show, setShow] = useState(true);
   const [leaving, setLeaving] = useState(false);
   const [typed, setTyped] = useState(false);
+  const [mDone, setMDone] = useState(false);
+  const [sDone, setSDone] = useState(false);
   const mRef = useRef<HTMLSpanElement>(null);
   const sRef = useRef<HTMLSpanElement>(null);
   const [wm, setWm] = useState(0);
@@ -30,11 +34,17 @@ export default function IntroSplash() {
     if (sRef.current) setWs(sRef.current.scrollWidth);
     const r = requestAnimationFrame(() => setTyped(true));
 
+    const mDelay = reduce ? 60 : M_MS;
+    const sDelay = reduce ? 90 : S_MS;
+    const tm = setTimeout(() => setMDone(true), mDelay);
+    const ts = setTimeout(() => setSDone(true), sDelay);
     const hold = reduce ? 1200 : 4200;
     const t1 = setTimeout(() => setLeaving(true), hold);
     const t2 = setTimeout(() => setShow(false), hold + 650);
     return () => {
       cancelAnimationFrame(r);
+      clearTimeout(tm);
+      clearTimeout(ts);
       clearTimeout(t1);
       clearTimeout(t2);
     };
@@ -69,7 +79,6 @@ export default function IntroSplash() {
         .mi-tag{display:inline-block;white-space:nowrap;overflow:hidden;width:0;transition:width 3.1s steps(38,end)}
         .mi-tag-caret{width:3px;height:clamp(16px,4.2vw,26px);background:#0F6E56;margin-left:5px;animation:miBlink .7s step-end infinite;border-radius:1px}
         .dark .mi-tag-caret{background:#6fcf9f}
-        .mizan-intro.leaving .mi-caret,.mizan-intro.leaving .mi-tag-caret{animation:none;opacity:0}
         @keyframes miBlink{50%{opacity:0}}
         @media (prefers-reduced-motion: reduce){
           .mi-type,.mi-tag{transition:none}
@@ -79,12 +88,12 @@ export default function IntroSplash() {
       <div className="mi-row">
         <span ref={mRef} className="mi-measure" aria-hidden="true">MIZAN</span>
         <span className="mi-type" style={{ width: typed ? wm : 0 }} aria-label="MIZAN">MIZAN</span>
-        <span className="mi-caret" aria-hidden="true" />
+        {!mDone && <span className="mi-caret" aria-hidden="true" />}
       </div>
       <div className="mi-tagrow">
         <span ref={sRef} className="mi-tag-measure" aria-hidden="true">{SUB}</span>
         <span className="mi-tag" style={{ width: typed ? ws : 0 }}>{SUB}</span>
-        <span className="mi-tag-caret" aria-hidden="true" />
+        {!sDone && <span className="mi-tag-caret" aria-hidden="true" />}
       </div>
     </div>
   );
